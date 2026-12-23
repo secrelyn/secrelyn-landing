@@ -1,0 +1,11 @@
+/build/
+/node_modules/
+/.astro/
+/test-results/
+/playwright-report/
+.env
+.env.*
+.DS_Store
+.idea/
+.obsidian/workspace*.json
+.obsidian/cache
