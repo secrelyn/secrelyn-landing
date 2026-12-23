@@ -1,0 +1,52 @@
+# Toolchain: `mise install`, then `mise run ci` (see docs/Setup.md).
+
+min_version = "2026.11.14"
+
+[tools]
+node = "26.12.1"
+pnpm = "12.15.0"
+cue = "0.18.0" # ci/cue -> .github/workflows/test.yml
+
+[tasks.install]
+description = "Install the npm dependencies from pnpm-lock.yaml"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.dev]
+description = "Dev server with hot reload on http://localhost:4321"
+depends = ["install"]
+run = "pnpm run dev"
+
+[tasks.build]
+description = "Build the static site into build/site"
+depends = ["install"]
+run = "pnpm run build"
+
+[tasks.preview]
+description = "Build, then serve build/site on http://localhost:4321"
+depends = ["build"]
+run = "pnpm run preview"
+
+[tasks.ci]
+description = "Everything CI runs, in order"
+depends = ["install"]
+run = [
+  "pnpm run format:check",
+  "pnpm run lint",
+  "pnpm run typecheck",
+  "pnpm run test",
+  # An indexable build first, so the plain build is what the browser tests and preview use.
+  "SITE_URL=https://landing.example pnpm run build",
+  "SITE_URL=https://landing.example pnpm run check",
+  "pnpm run build",
+  "pnpm run check",
+  "pnpm run test:e2e",
+]
+
+[tasks."ci:gen"]
+description = "Regenerate .github/workflows/test.yml from ci/cue"
+run = "mkdir -p .github/workflows && { echo '# Generated from ci/cue by `mise run ci:gen`; do not edit.'; cue export ./ci/cue -e workflow --out yaml; } > .github/workflows/test.yml"
+
+[tasks."ci:check"]
+description = "Fail when the committed workflow differs from ci/cue"
+depends = ["ci:gen"]
+run = "git diff --exit-code -- .github/workflows/test.yml"

@@ -1,0 +1,4 @@
+build/
+.astro/
+pnpm-lock.yaml
+.github/workflows/
