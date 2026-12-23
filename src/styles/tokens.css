@@ -1,0 +1,24 @@
+/* The only place where colors are defined. Components use the semantic names below.
+   light-dark() follows color-scheme, which global.css sets from the system or from data-theme. */
+@theme {
+  --color-*: initial;
+
+  --color-white: #ffffff;
+
+  /* Brand */
+  --color-plum: #411b4b;
+  --color-ice: #ddf2f6;
+  --color-cyan: #7ce8f4;
+
+  /* Semantic */
+  --color-canvas: light-dark(#f5f5f7, #0e1117);
+  --color-ink: light-dark(#14171f, #f2f5fa);
+  --color-muted: light-dark(#5a6270, #9ba4b5);
+  --color-line: light-dark(#d5d8df, #2c313c);
+  --color-accent: light-dark(#411b4b, #7ce8f4);
+  --color-on-accent: light-dark(#ffffff, #14171f);
+  --color-notice: light-dark(#ddf2f6, #1c1c1e);
+
+  --font-sans: var(--font-inter);
+  --radius-tile: 22%;
+}

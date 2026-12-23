@@ -1,0 +1,27 @@
+---
+import { NAV } from "../data/content";
+import LogoMark from "./LogoMark.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+---
+
+<header class="wrap flex flex-wrap items-center gap-x-6 gap-y-1 py-4">
+  <a href="/" class="mr-auto inline-flex min-h-11 items-center gap-3 text-lg font-semibold tracking-tight">
+    <LogoMark />
+    Secrelyn
+  </a>
+  <nav aria-label="Main" class="order-last w-full sm:order-none sm:w-auto">
+    <ul class="-mx-3 flex">
+      {NAV.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class="inline-flex min-h-11 items-center px-3 font-medium underline-offset-4 hover:underline"
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <ThemeToggle />
+</header>

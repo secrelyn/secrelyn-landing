@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans text-base leading-relaxed antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight text-balance;
+  }
+  p {
+    @apply text-pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  /* The panel edge repeats the ears of the mark: high corners, a level dip between them. */
+  .ears {
+    --ear: clamp(2.25rem, 7vw, 4rem);
+    padding-top: var(--ear);
+    clip-path: polygon(0 0, 34% var(--ear), 66% var(--ear), 100% 0, 100% 100%, 0 100%);
+  }
+}
