@@ -1,0 +1,34 @@
+---
+// A drawing made for this page. The entries are invented and use the reserved .invalid domain.
+import LogoMark from "./LogoMark.astro";
+
+const entries = [
+  { name: "Corner Library", user: "reader@example.invalid" },
+  { name: "Harbour Café", user: "table.four@example.invalid" },
+  { name: "Paper Kites", user: "workshop@example.invalid" },
+];
+---
+
+<figure>
+  <div aria-hidden="true" class="ears bg-plum rounded-b-3xl text-white">
+    <div class="px-5 pt-6 pb-6 sm:px-8 sm:pb-8">
+      <div class="mb-7 flex justify-center">
+        <LogoMark class="size-24 sm:size-28" />
+      </div>
+      <ul class="grid grid-cols-1 gap-2.5">
+        {entries.map(({ name, user }) => (
+          <li class="flex items-center justify-between gap-4 rounded-xl bg-white/10 px-4 py-3">
+            <span class="min-w-0">
+              <span class="block font-medium">{name}</span>
+              <span class="block truncate text-sm text-white/75">{user}</span>
+            </span>
+            <span class="text-cyan shrink-0 tracking-widest">••••••••</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <figcaption class="text-muted mt-3 text-sm">
+    Illustration with invented entries, not a screenshot.
+  </figcaption>
+</figure>

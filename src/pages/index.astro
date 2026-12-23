@@ -1,0 +1,73 @@
+---
+import Section from "../components/Section.astro";
+import VaultIllustration from "../components/VaultIllustration.astro";
+import { CAPABILITIES, QUESTIONS, STATUS } from "../data/content";
+import Base from "../layouts/Base.astro";
+---
+
+<Base>
+  <section class="wrap grid grid-cols-1 items-center gap-12 pt-10 sm:pt-16 lg:grid-cols-[6fr_5fr] lg:gap-16">
+    <div>
+      <h1 class="text-4xl leading-[1.08] sm:text-6xl">A password manager in the making.</h1>
+      <p class="text-muted mt-6 max-w-[34rem] text-lg sm:text-xl sm:leading-relaxed">
+        Secrelyn is meant to keep your logins in one vault, so you don’t have to remember them all or reuse
+        the same password. It isn’t finished, and there is nothing to download yet.
+      </p>
+      <a
+        href="#planned"
+        class="bg-accent text-on-accent mt-8 inline-flex min-h-12 items-center rounded-full px-6 font-semibold hover:opacity-90"
+      >
+        See what is planned
+      </a>
+    </div>
+    <VaultIllustration />
+  </section>
+
+  <Section id="planned" title="What it should do">
+    <p slot="intro" class="text-muted mt-4 max-w-sm">
+      These are plans, not features you can use today. They can change before a release.
+    </p>
+    <ul class="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+      {CAPABILITIES.map(({ title, text, stage }) => (
+        <li>
+          <h3 class="text-xl">{title}</h3>
+          <p class="text-muted mt-2">{text}</p>
+          <p class="text-accent mt-2 text-sm font-semibold">
+            {stage === "planned" ? "Planned" : "Available"}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="status" title="Where it stands">
+    <dl>
+      {STATUS.map(({ label, value }) => (
+        <div class="border-line grid gap-x-6 border-b py-4 first:pt-0 sm:grid-cols-[10rem_1fr]">
+          <dt class="text-muted">{label}</dt>
+          <dd class="font-medium">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+
+  <Section id="questions" title="Questions">
+    {QUESTIONS.map(({ question, answer }) => (
+      <details class="group border-line border-b first:-mt-4">
+        <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-3 text-lg font-medium [&::-webkit-details-marker]:hidden">
+          {question}
+          <svg
+            viewBox="0 0 16 16"
+            width="16"
+            height="16"
+            aria-hidden="true"
+            class="shrink-0 group-open:rotate-180 motion-safe:transition-transform"
+          >
+            <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.75" />
+          </svg>
+        </summary>
+        <p class="text-muted max-w-prose pb-5">{answer}</p>
+      </details>
+    ))}
+  </Section>
+</Base>

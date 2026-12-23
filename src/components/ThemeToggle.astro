@@ -1,0 +1,43 @@
+{/* Shown only when scripts run: the head script puts the "js" class on <html>. */}
+<button
+  type="button"
+  aria-pressed="false"
+  data-theme-toggle
+  class="border-line hover:border-accent aria-pressed:border-accent aria-pressed:bg-notice hidden min-h-11 min-w-11 cursor-pointer items-center justify-center in-[.js]:inline-flex rounded-full border text-sm font-medium sm:gap-2 sm:px-4"
+>
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+    <path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"></path>
+  </svg>
+  <span class="sr-only sm:not-sr-only">Dark theme</span>
+</button>
+
+<script>
+  import { otherTheme, resolveTheme, THEME_KEY, type Theme } from "../lib/theme";
+
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  const current = () => resolveTheme(root.dataset.theme, systemDark.matches);
+
+  function reflect(theme: Theme) {
+    button?.setAttribute("aria-pressed", String(theme === "dark"));
+    // An explicit choice must also color the browser bar, whatever the system setting is.
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+      meta.content = getComputedStyle(document.body).backgroundColor;
+    }
+  }
+
+  button?.addEventListener("click", () => {
+    const next = otherTheme(current());
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // Storage can be blocked; the choice then lasts until the page is closed.
+    }
+    reflect(next);
+  });
+  systemDark.addEventListener("change", () => reflect(current()));
+  reflect(current());
+</script>

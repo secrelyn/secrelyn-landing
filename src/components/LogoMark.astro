@@ -1,0 +1,14 @@
+---
+// The approved mark, always in its own color on the light brand tile. There is no approved version for
+// dark backgrounds, so the tile stays light in both themes.
+import mark from "../assets/brand/logo-mark.svg";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "size-9" } = Astro.props;
+---
+
+<span class:list={["bg-ice rounded-tile inline-grid shrink-0 place-items-center", className]}>
+  <img src={mark.src} alt="" width={mark.width} height={mark.height} class="h-auto w-3/5" />
+</span>
