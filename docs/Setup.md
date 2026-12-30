@@ -33,4 +33,20 @@ It must be an `https` origin without a path; the build stops otherwise. No addre
 ## CI
 
 [.github/workflows/test.yml](../.github/workflows/test.yml) is generated from [ci/cue/test.cue](../ci/cue/test.cue).
-After a change run `mise run ci:gen` and commit both files. CI only tests: nothing in this repository deploys.
+After changing either workflow source, run `mise run ci:gen` and commit the generated YAML.
+
+## Manual Cloudflare deployment (disabled until approved)
+
+[.github/workflows/cloudflare-static.yml](../.github/workflows/cloudflare-static.yml) is generated from
+[ci/cue/cloudflare-static.cue](../ci/cue/cloudflare-static.cue). Runs only when dispatched manually from
+`main`, with `preview` as the default. No push, pull request, tag or schedule triggers deployment.
+
+The current prototype must not be deployed. Keep `CLOUDFLARE_DEPLOY_ENABLED` unset until the owner approves
+the final design and build. Before enabling, configure the approved Worker/account IDs using
+`CLOUDFLARE_WORKER_NAME` and `CLOUDFLARE_ACCOUNT_ID`, the restricted repo secret
+`CLOUDFLARE_STATIC_API_TOKEN`, and the approved production origin as `CLOUDFLARE_SITE_URL`.
+
+Preview uploads the checked static build without activating production; its HTML is not indexable.
+Production requires the approved HTTPS origin and an explicit `production` dispatch. Both modes run
+the existing CI and validate the exact static build before passing it to the pinned reusable workflow.
+No DNS or custom route configuration is changed by this workflow.
