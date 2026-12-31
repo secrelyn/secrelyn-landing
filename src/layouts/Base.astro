@@ -13,8 +13,9 @@ interface Props {
   description?: string;
   /** Error pages: never indexed, and no canonical or sharing tags. */
   error?: boolean;
+  path?: string;
 }
-const { title = META.title, description = META.description, error = false } = Astro.props;
+const { title = META.title, description = META.description, error = false, path = "/" } = Astro.props;
 const image = abs("/og.png");
 ---
 
@@ -28,20 +29,24 @@ const image = abs("/og.png");
     <meta name="robots" content={SITE.indexable && !error ? "index, follow" : "noindex"} />
     {!error && (
       <Fragment>
-        <link rel="canonical" href={abs("/")} />
+        <link rel="canonical" href={abs(path)} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Secrelyn" />
         <meta property="og:locale" content="en_US" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:url" content={abs("/")} />
+        <meta property="og:url" content={abs(path)} />
         <meta property="og:image" content={image} />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={META.imageAlt} />
         <meta name="twitter:card" content="summary_large_image" />
-        <script is:inline type="application/ld+json" set:html={inlineJson(pageGraph(title, description))} />
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={inlineJson(pageGraph(title, description, SITE, path))}
+        />
       </Fragment>
     )}
     <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
@@ -51,18 +56,15 @@ const image = abs("/og.png");
     <script is:inline set:html={THEME_BOOTSTRAP} />
     <Font cssVariable="--font-inter" preload />
   </head>
-  <body>
+  <body class="nightwatch-page">
     <a
       href="#main"
       class="bg-accent text-on-accent sr-only z-10 rounded-full px-5 py-3 font-medium focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
     >
       Skip to content
     </a>
-    <aside aria-label="Page status" class="bg-notice px-5 py-2.5 text-center text-sm">
-      <strong class="font-semibold">Prototype page.</strong> The design and text are not final.
-    </aside>
     <Header />
-    <main id="main" tabindex="-1" class="outline-none">
+    <main id="main" tabindex="-1" class="nightwatch-main outline-none">
       <slot />
     </main>
     <Footer />

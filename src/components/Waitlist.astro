@@ -1,0 +1,60 @@
+---
+import { PLATFORM_OPTIONS, TURNSTILE_SITEKEY } from "../lib/waitlist";
+---
+
+<form
+  id="waitlist-form"
+  class="waitlist-form"
+  data-sitekey={TURNSTILE_SITEKEY}
+  method="post"
+  action="/"
+  aria-label="Join the waitlist"
+>
+  <label for="email" class="email-label">
+    Email address
+  </label>
+  <input
+    id="email"
+    name="email"
+    type="email"
+    autocomplete="email"
+    inputmode="email"
+    maxlength="254"
+    required
+    placeholder="Your email address"
+  />
+  <fieldset class="platforms">
+    <legend>Which platforms are you interested in? (optional)</legend>
+    <div class="platform-options">
+      {PLATFORM_OPTIONS.map(({ name, slug }) => (
+        <label class:list={["platform-option", `platform-${slug}`]}>
+          <input name="platform" type="checkbox" value={slug} />
+          <span>{name}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <label class="consent">
+    <input type="checkbox" name="consent" required />
+    <span>I agree to receive updates about Secrelyn.</span>
+  </label>
+  <div class="honeypot" aria-hidden="true">
+    <label for="website">Leave this empty</label>
+    <input id="website" name="website" tabindex="-1" type="text" autocomplete="off" />
+  </div>
+  <div id="security-check" class="security-check" hidden></div>
+  <button class="waitlist-button" type="submit" disabled>
+    Join the waitlist
+  </button>
+  <p id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+  <p class="waitlist-note">Your email is for Secrelyn updates.</p>
+  <a class="privacy-notice" href="/privacy/">
+    Privacy notice
+  </a>
+  <p class="waitlist-note requires-js">
+    Please enable JavaScript to securely join the waitlist. You can still read the site without it.
+  </p>
+</form>
+<script>
+  import "../scripts/waitlist";
+</script>

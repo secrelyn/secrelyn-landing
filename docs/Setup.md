@@ -28,9 +28,13 @@ Single steps are scripts in [package.json](../package.json): `format`, `format:c
 | Not set                   | Local preview: localhost links, `noindex`, crawlers blocked                      |
 | `https://landing.example` | Can be indexed, with canonical links, sharing tags and a sitemap for that origin |
 
-It must be an `https` origin without a path; the build stops otherwise. No address has been chosen yet.
+It must be an `https` origin without a path; the build stops otherwise. Production address is https://secrelyn.app.
 
 ## CI
 
 [.github/workflows/test.yml](../.github/workflows/test.yml) is generated from [ci/cue/test.cue](../ci/cue/test.cue).
-After a change run `mise run ci:gen` and commit both files. CI only tests: nothing in this repository deploys.
+After a change run `mise run ci:gen` and commit both files. Normal CI only tests. The separate deployment workflow is manual only.
+
+### Manual Cloudflare Pages build and deployment
+
+The separate generated deployment workflow runs only on an explicit dispatch of main. It builds and tests the static output and uploads a checked commit-specific artifact. The `deploy` input defaults to false. Set it true only after owner authorization and configuration of a dedicated Pages deployment API token in `CLOUDFLARE_STATIC_API_TOKEN` and public `CLOUDFLARE_ACCOUNT_ID` variable. It targets the existing `secrelyn-landing` Pages project, branch main; it does not configure domains or DNS. No code runs on the server.

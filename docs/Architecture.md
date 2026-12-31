@@ -7,7 +7,7 @@ tags:
 
 # Architecture
 
-One static page and one error page. Everything is decided at build time; nothing runs on a server.
+Static Early Access, privacy notice, prelaunch terms/support and error pages. Everything is decided at build time; nothing runs on a server.
 
 ```mermaid
 flowchart LR
@@ -45,9 +45,11 @@ paint. The switch is hidden when scripts are off, because it could do nothing.
 
 ## JavaScript
 
-Two inline scripts, both for the theme. Navigation is plain links and the questions are `<details>` elements.
+Theme and waitlist scripts use native controls. Initial content/assets are static and self-hosted. A valid, explicitly consented submit lazily loads managed Turnstile and posts once to the shared Pyrlyn subscription service. Optional platform choices are omitted if not selected.
 
 ## Search and sharing
 
 A build without `SITE_URL` is a local preview: it points at localhost, carries `noindex` and blocks crawlers in
 `robots.txt`. A build with `SITE_URL` can be indexed and lists its sitemap. The error page is never indexed.
+
+The build generates Cloudflare Pages `_headers` from the exact inline script hashes, with a narrow CSP for self-hosted assets, Turnstile and the shared subscription origin. Inline event handlers and unsafe inline scripts are not permitted.

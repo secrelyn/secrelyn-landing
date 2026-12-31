@@ -3,8 +3,7 @@
 The public product page for Secrelyn, a password manager in development. It is a static site built with
 [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
 
-The page is a **prototype**: its design and text are not final, and it is not deployed anywhere. Secrelyn itself has
-not been released.
+The approved Coming Soon landing collects optional early-access interest. Secrelyn itself has not been released. No app downloads or pricing are offered.
 
 ```sh
 mise install       # Node, pnpm and cue

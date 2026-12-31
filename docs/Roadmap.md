@@ -7,23 +7,14 @@ tags:
 
 # Roadmap
 
-This is the plan for the page, not for the product.
+## Implemented
 
-## Done
+- Approved abstract Coming Soon design, light/dark and responsive layouts.
+- Explicit consent and optional platform choices, managed security only upon submit, honest receipt/error states.
+- Static privacy, prelaunch terms and support information, no unreleased product promises.
 
-- Static page with light and dark themes, tests, CI and documentation.
+## Before later release
 
-## Waiting for a decision by the owner
-
-- An approved landing page design, and a logo for dark backgrounds.
-- The final text, including which platforms and features may be named in public.
-- The site address and where it is hosted.
-- A license for this repository.
-- How people can follow the project, if they should be able to.
-
-## Before the page goes public
-
-- Replace the prototype layout and remove the notice in [src/layouts/Base.astro](../src/layouts/Base.astro).
-- Check the page in Safari, Firefox and with a screen reader, see [[Tests]].
-- Set `SITE_URL`, see [[Setup]].
-- Add a privacy note if anything beyond the theme choice is ever stored or sent.
+- Obtain owner-approved product terms and privacy policy, formal pricing/availability and support channels.
+- Verify deployed production/preview connectivity with [[Tests]], not synthetic live subscriptions.
+- No automatic deployment, see [[Setup]].

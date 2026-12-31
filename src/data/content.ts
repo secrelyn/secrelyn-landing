@@ -1,76 +1,73 @@
-// All page copy that states a fact about the product. Rules for changing it: docs/Content.md.
-
 export const REPO_URL = "https://github.com/secrelyn/secrelyn-landing";
-
 export const META = {
-  title: "Secrelyn: a password manager in development",
-  description:
-    "Secrelyn is a password manager in development. See what is planned and what is still open. There is nothing to download yet.",
+  title: "Secrelyn — Coming soon",
+  description: "A more private digital life. Be the first to know when Secrelyn becomes available.",
   imageAlt: "The Secrelyn lynx mark next to the words: Secrelyn, a password manager in development.",
 };
-
 export const NAV = [
-  { href: "/#planned", label: "Planned" },
-  { href: "/#status", label: "Status" },
-  { href: "/#questions", label: "Questions" },
+  { href: "/privacy/", label: "Privacy" },
+  { href: "/terms/", label: "Terms" },
+  { href: "/support/", label: "Support" },
 ];
-
-/** A capability can only be called available together with a public page that shows it. */
-export type Stage = { stage: "planned" } | { stage: "available"; evidence: `https://${string}` };
-
-export type Capability = Stage & { title: string; text: string };
-
-export const CAPABILITIES: Capability[] = [
-  {
-    stage: "planned",
-    title: "Keep logins together",
-    text: "Save usernames, passwords and web addresses as entries in one vault.",
+export const HERO = {
+  first: "A more private",
+  second: "digital life.",
+  subtitle: "Be the first to know when Secrelyn becomes available.",
+};
+export const NOTICE = {
+  privacy: {
+    title: "Privacy notice",
+    intro: "Early access updates",
+    sections: [
+      {
+        title: "What you share",
+        text: "Joining the waitlist is optional. We collect your email address, any platform choices you select, and your explicit consent to receive Secrelyn updates.",
+      },
+      {
+        title: "How the request is handled",
+        text: "Your request is sent to the shared Pyrlyn subscription service. Platform choices help us understand which platforms interest you. The form does not request passwords or vault data.",
+      },
+      {
+        title: "Security verification",
+        text: "When you choose to join, Cloudflare Turnstile verifies that the request is not automated. It may process technical information about your browser and connection. It is not loaded before you submit the valid form.",
+      },
+      {
+        title: "About this notice",
+        text: "This notice covers only the prelaunch waitlist. Full product privacy information will be made available before release.",
+      },
+    ],
   },
-  {
-    stage: "planned",
-    title: "Make new passwords",
-    text: "Generate a long random password for each account, so no two accounts share one.",
+  terms: {
+    title: "Early access information",
+    intro: "Secrelyn is in development and has not been released.",
+    sections: [
+      {
+        title: "Joining the waitlist",
+        text: "Signing up indicates interest in receiving updates. It does not purchase a subscription, guarantee access, or promise a release date.",
+      },
+      {
+        title: "Availability",
+        text: "There are no downloads, announced prices, or product terms available on this site today.",
+      },
+      { title: "Product terms", text: "Full terms of use will be provided before the product is offered." },
+    ],
   },
-  {
-    stage: "planned",
-    title: "Find an entry",
-    text: "Search by name or address, then copy the part you need.",
+  support: {
+    title: "How can we help?",
+    intro: "Secrelyn is not available to download yet.",
+    sections: [
+      {
+        title: "Early access",
+        text: "You can register your interest on the waitlist. A successful request means it was received; it does not guarantee access.",
+      },
+      {
+        title: "Product support",
+        text: "There is no live support form or product support service on this prelaunch site. Do not share passwords, recovery codes, or vault contents.",
+      },
+      {
+        title: "Website issues",
+        text: "The public landing repository is available for reporting website issues. Do not include personal or sensitive information in a public report.",
+      },
+    ],
   },
-  {
-    stage: "planned",
-    title: "Lock the vault",
-    text: "Close the vault when you step away and unlock it when you come back.",
-  },
-];
-
-export const STATUS = [
-  { label: "App", value: "In development, not released" },
-  { label: "Download", value: "None" },
-  { label: "Platforms", value: "Not announced" },
-  { label: "Release date", value: "Not announced" },
-  { label: "Price", value: "Not announced" },
-  { label: "This page", value: "Prototype, the design is not final" },
-];
-
-export const QUESTIONS = [
-  {
-    question: "Can I try Secrelyn?",
-    answer:
-      "Not yet. There is no app, beta or web version to try. If you find a download that claims to be Secrelyn, it did not come from this page.",
-  },
-  {
-    question: "How will it protect my passwords?",
-    answer:
-      "That is not described here yet, and this page makes no security promises. Details belong here once they can be checked against a released app.",
-  },
-  {
-    question: "Can I sign up for updates?",
-    answer:
-      "No, there is no mailing list or waiting list. This page has no form and does not ask for your details.",
-  },
-  {
-    question: "Does this page track me?",
-    answer:
-      "No. It sets no cookies and loads no analytics. If you switch between light and dark, that choice is saved in your browser.",
-  },
-];
+};

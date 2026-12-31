@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="390" height="190" viewBox="0 0 390 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Plum wave &#194;&#183; rear" cx="195" cy="95" rx="195" ry="95" fill="url(#paint0_radial_0_191)"/>
+<defs>
+<radialGradient id="paint0_radial_0_191" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(195 95) scale(195 95)">
+<stop stop-color="#411B4B" stop-opacity="0.16"/>
+<stop offset="0.42" stop-color="#411B4B" stop-opacity="0.0864"/>
+<stop offset="1" stop-color="#411B4B" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

@@ -1,8 +1,8 @@
 import type { APIRoute } from "astro";
 import { abs } from "../lib/config";
 
-// One page, so one entry. Add new indexable pages here.
-const PATHS = ["/"];
+// Only public waiting-list and prelaunch information pages.
+const PATHS = ["/", "/privacy/", "/terms/", "/support/"];
 
 const body =
   `<?xml version="1.0" encoding="UTF-8"?>` +
