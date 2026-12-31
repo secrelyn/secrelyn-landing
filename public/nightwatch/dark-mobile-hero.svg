@@ -1,0 +1,85 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="320" height="255" viewBox="0 0 320 255" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Nightwatch / Hero artwork / Mobile / Dark" clip-path="url(#clip0_0_138)">
+<g id="Nightwatch abstract aurora" clip-path="url(#clip1_0_138)">
+<ellipse id="Plum wave &#194;&#183; rear" cx="160" cy="127.5" rx="160" ry="127.5" fill="url(#paint0_radial_0_138)"/>
+</g>
+<g id="Cyan orbital halo" filter="url(#filter0_d_0_138)">
+<circle cx="160" cy="127.5" r="103.25" stroke-width="1.5" stroke="#7CE8F4" stroke-opacity="0.85"/>
+</g>
+<g id="Canonical Brand Mark &#194;&#183; hero" clip-path="url(#clip2_0_138)">
+<g id="Vector">
+<use xlink:href="#stroke0_0_138" fill="url(#paint1_linear_0_138)"/>
+<mask id="stroke1_0_138" fill="white">
+<use xlink:href="#stroke0_0_138"/>
+</mask>
+<path d="M79.92 54.7L135.248 102.02C151.749 112.697 168.251 112.697 184.752 102.02L240.08 54.7V103.476L185.48 136.236C174.317 143.031 168.008 150.068 166.552 157.348C162.184 161.716 157.816 161.716 153.448 157.348C151.507 150.068 145.197 143.031 134.52 136.236L79.92 103.476V54.7Z" stroke-width="1.6" stroke="#DDF2F6" stroke-opacity="0.65" mask="url(#stroke1_0_138)"/>
+</g>
+<g id="Vector_2">
+<use xlink:href="#stroke2_0_138" fill="url(#paint2_linear_0_138)"/>
+<mask id="stroke3_0_138" fill="white">
+<use xlink:href="#stroke2_0_138"/>
+</mask>
+<path d="M82.104 120.948L118.504 142.788C123.357 145.7 125.784 151.039 125.784 158.804V176.276L92.296 158.804C85.5013 153.951 82.104 148.127 82.104 141.332V120.948Z" stroke-width="1.6" stroke="#DDF2F6" stroke-opacity="0.65" mask="url(#stroke3_0_138)"/>
+</g>
+<g id="Vector_3">
+<use xlink:href="#stroke4_0_138" fill="url(#paint3_linear_0_138)"/>
+<mask id="stroke5_0_138" fill="white">
+<use xlink:href="#stroke4_0_138"/>
+</mask>
+<path d="M237.896 120.948L201.496 142.788C196.643 145.7 194.216 151.039 194.216 158.804V176.276L227.704 158.804C234.499 153.951 237.896 148.127 237.896 141.332V120.948Z" stroke-width="1.6" stroke="#DDF2F6" stroke-opacity="0.65" mask="url(#stroke5_0_138)"/>
+</g>
+<g id="Vector_4">
+<use xlink:href="#stroke6_0_138" fill="url(#paint4_linear_0_138)"/>
+<mask id="stroke7_0_138" fill="white">
+<use xlink:href="#stroke6_0_138"/>
+</mask>
+<path d="M144.712 174.82H175.288C179.656 174.82 181.112 176.761 179.656 180.644L164.368 197.388C161.456 200.785 158.544 200.785 155.632 197.388L140.344 180.644C138.888 176.761 140.344 174.82 144.712 174.82Z" stroke-width="1.6" stroke="#DDF2F6" stroke-opacity="0.65" mask="url(#stroke7_0_138)"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_138" x="38" y="5.5" width="244" height="244" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="9"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.486275 0 0 0 0 0.909804 0 0 0 0 0.956863 0 0 0 0.4 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_138"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_138" result="shape"/>
+</filter>
+<radialGradient id="paint0_radial_0_138" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(160 127.5) scale(160 127.5)">
+<stop stop-color="#7CE8F4" stop-opacity="0.13"/>
+<stop offset="0.42" stop-color="#7CE8F4" stop-opacity="0.0702"/>
+<stop offset="1" stop-color="#7CE8F4" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint1_linear_0_138" x1="79.92" y1="54.7" x2="168.532" y2="188.684" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DDF2F6" stop-opacity="0.92"/>
+<stop offset="1" stop-color="#7CE8F4" stop-opacity="0.35"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_138" x1="82.104" y1="120.948" x2="131.029" y2="159.573" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DDF2F6" stop-opacity="0.92"/>
+<stop offset="1" stop-color="#7CE8F4" stop-opacity="0.35"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_138" x1="194.216" y1="120.948" x2="243.141" y2="159.573" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DDF2F6" stop-opacity="0.92"/>
+<stop offset="1" stop-color="#7CE8F4" stop-opacity="0.35"/>
+</linearGradient>
+<linearGradient id="paint4_linear_0_138" x1="139.798" y1="174.82" x2="160.273" y2="207.758" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DDF2F6" stop-opacity="0.92"/>
+<stop offset="1" stop-color="#7CE8F4" stop-opacity="0.35"/>
+</linearGradient>
+<clipPath id="clip0_0_138">
+<rect width="320" height="255" fill="white"/>
+</clipPath>
+<clipPath id="clip1_0_138">
+<rect width="320" height="255" fill="white"/>
+</clipPath>
+<clipPath id="clip2_0_138">
+<rect width="160.16" height="145.6" fill="white" transform="translate(79.92 54.7)"/>
+</clipPath>
+<path id="stroke0_0_138" d="M79.92 54.7L135.248 102.02C151.749 112.697 168.251 112.697 184.752 102.02L240.08 54.7V103.476L185.48 136.236C174.317 143.031 168.008 150.068 166.552 157.348C162.184 161.716 157.816 161.716 153.448 157.348C151.507 150.068 145.197 143.031 134.52 136.236L79.92 103.476V54.7Z"/>
+<path id="stroke2_0_138" d="M82.104 120.948L118.504 142.788C123.357 145.7 125.784 151.039 125.784 158.804V176.276L92.296 158.804C85.5013 153.951 82.104 148.127 82.104 141.332V120.948Z"/>
+<path id="stroke4_0_138" d="M237.896 120.948L201.496 142.788C196.643 145.7 194.216 151.039 194.216 158.804V176.276L227.704 158.804C234.499 153.951 237.896 148.127 237.896 141.332V120.948Z"/>
+<path id="stroke6_0_138" d="M144.712 174.82H175.288C179.656 174.82 181.112 176.761 179.656 180.644L164.368 197.388C161.456 200.785 158.544 200.785 155.632 197.388L140.344 180.644C138.888 176.761 140.344 174.82 144.712 174.82Z"/>
+</defs>
+</svg>

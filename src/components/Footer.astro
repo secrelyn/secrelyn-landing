@@ -1,12 +1,18 @@
 ---
-import { REPO_URL } from "../data/content";
+import { NAV } from "../data/content";
+import ThemeToggle from "./ThemeToggle.astro";
 ---
 
-<footer class="border-line mt-24 border-t">
-  <div class="wrap text-muted flex flex-wrap justify-between gap-x-8 gap-y-2 py-8 text-sm">
-    <p>Secrelyn is in development and has not been released.</p>
-    <a href={REPO_URL} class="text-ink underline underline-offset-4">
-      Source of this page on GitHub
-    </a>
+<footer class="nightwatch-footer">
+  <nav aria-label="Utility" class="utility-nav">
+    {NAV.map(({ href, label }) => (
+      <a href={href}>{label}</a>
+    ))}
+  </nav>
+  <div class="footer-brand">
+    <p>
+      Secrelyn by <a href="https://pyrlyn.dev/">Pyrlyn</a>
+    </p>
+    <ThemeToggle />
   </div>
 </footer>

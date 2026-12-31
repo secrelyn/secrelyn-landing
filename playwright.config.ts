@@ -9,7 +9,12 @@ export default defineConfig({
   workers: 4,
   forbidOnly: !!process.env.CI,
   reporter: "list",
-  use: { baseURL: `http://localhost:${PORT}`, channel: "chrome" },
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    ...(process.env.PLAYWRIGHT_CHROME_PATH
+      ? { launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROME_PATH } }
+      : { channel: "chrome" }),
+  },
   webServer: {
     command: `node node_modules/astro/bin/astro.mjs preview --ignore-lock --port ${PORT}`,
     url: `http://localhost:${PORT}`,

@@ -7,7 +7,7 @@ tags:
 
 # Home
 
-The public product page for Secrelyn, a password manager in development. The page is a prototype and is not deployed.
+The public product page for Secrelyn, a password manager in development. The site uses the approved Coming Soon design and an optional consent-based waitlist.
 
 - [[Architecture]]: how the page is put together and where things live.
 - [[Decisions]]: choices that shape the code, with reasons.

@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import { NOTICE, REPO_URL } from "../data/content";
+const { kind } = Astro.props as { kind: keyof typeof NOTICE };
+const content = NOTICE[kind];
+---
+
+<Base title={`${content.title} | Secrelyn`} description={content.intro} path={`/${kind}/`}>
+  <article class="utility-page">
+    <a href="/">← Back to Secrelyn</a>
+    <h1>{content.title}</h1>
+    <p class="utility-intro">{content.intro}</p>
+    <div class="utility-content">
+      {content.sections.map(({ title, text }) => (
+        <section>
+          <h2>{title}</h2>
+          <p>{text}</p>
+        </section>
+      ))}
+      {kind === "support" && (
+        <p>
+          <a href={REPO_URL}>Public website repository</a>
+        </p>
+      )}
+      {kind === "privacy" && (
+        <p>
+          <a href="/support/">Support information</a>
+        </p>
+      )}
+    </div>
+  </article>
+</Base>

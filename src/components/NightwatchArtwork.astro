@@ -1,0 +1,25 @@
+---
+const { artwork, class: className = "" } = Astro.props as {
+  artwork: "hero" | "aurora-top" | "aurora-bottom";
+  class?: string;
+};
+const sizes = {
+  hero: { desktop: [420, 355], mobile: [320, 255] },
+  "aurora-top": { desktop: [1440, 470], mobile: [390, 360] },
+  "aurora-bottom": { desktop: [1440, 240], mobile: [390, 190] },
+} as const;
+---
+
+<span aria-hidden="true" class:list={["nightwatch-art", className]}>
+  {(["dark", "light"] as const).map((theme) =>
+    (["desktop", "mobile"] as const).map((size) => (
+      <img
+        src={`/nightwatch/${theme}-${size}-${artwork}.svg`}
+        class:list={[`theme-${theme}`, `art-${size}`]}
+        width={sizes[artwork][size][0]}
+        height={sizes[artwork][size][1]}
+        alt=""
+      />
+    )),
+  )}
+</span>

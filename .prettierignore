@@ -2,3 +2,4 @@ build/
 .astro/
 pnpm-lock.yaml
 .github/workflows/
+public/nightwatch/

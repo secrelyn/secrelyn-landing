@@ -9,11 +9,11 @@ tags:
 
 `mise run ci` runs all of these.
 
-| Suite                        | Command         | Covers                                                                                                                                             |
-| ---------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [tests/unit/](../tests/unit) | `pnpm test`     | Configuration, structured data, theme logic, documentation links, the public-repository rules                                                      |
-| [tests/site/](../tests/site) | `pnpm check`    | The files in `build/site`: metadata, local links, static copy, outside links, indexing, page size                                                  |
-| [tests/e2e/](../tests/e2e)   | `pnpm test:e2e` | The preview in Chrome: navigation, keyboard, themes, widths from 320 to 1440 px, 200% text, axe in both themes, no outside requests, no JavaScript |
+| Suite                        | Command         | Covers                                                                                                                                                         |
+| ---------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [tests/unit/](../tests/unit) | `pnpm test`     | Configuration, structured data, theme logic, documentation links, the public-repository rules                                                                  |
+| [tests/site/](../tests/site) | `pnpm check`    | The files in `build/site`: metadata, local links, static copy, outside links, indexing, page size                                                              |
+| [tests/e2e/](../tests/e2e)   | `pnpm test:e2e` | The preview in Chrome: navigation, keyboard, themes, widths from 320 to 1440 px, axe, no initial outside requests, no JavaScript and mocked waitlist lifecycle |
 
 `check` and `test:e2e` read `build/site`, so build first. `check` needs the same `SITE_URL` as the build. CI checks an
 indexable build and a local one.
